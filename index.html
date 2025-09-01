@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>41 пункт без которых бизнес незаметно идет ко дну</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+            background: #fff;
+            color: #1E3A8A;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 16px;
+        }
+
+        /* ---- IMAGE (без фона, рамок, тени) ---- */
+        .top-image {
+            width: 100%;
+            display: block;
+            object-fit: cover;
+            margin-bottom: 12px;
+            border-radius: 0; /* без скругления */
+            box-shadow: none;  /* без тени */
+            border: none;
+        }
+
+        .instructions {
+            background: #F9FAFB;
+            padding: 14px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            border-left: 4px solid #1E3A8A;
+        }
+
+        .instructions h3 {
+            color: #1E3A8A;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        .instructions p {
+            color: #374151;
+            font-size: 0.98rem;
+        }
+
+        /* ---- Прогресс - прикреплённый к верху ---- */
+        .progress-wrapper {
+            position: -webkit-sticky;
+            position: sticky;
+            top: 0;
+            z-index: 1200;
+            padding-top: 8px;
+            padding-bottom: 8px;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(4px);
+            transition: box-shadow 0.2s ease, border-bottom 0.2s ease;
+            border-bottom: 0 solid transparent;
+            margin-bottom: 12px;
+        }
+        .progress-wrapper.stuck {
+            box-shadow: 0 6px 18px rgba(30,58,138,0.06);
+            border-bottom: 1px solid rgba(30,58,138,0.06);
+        }
+
+        .progress-section {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #F9FAFB;
+            padding: 12px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .progress-text { font-size: 1rem; font-weight: 600; color: #1E3A8A; }
+        .progress-bar {
+            width: 100%;
+            height: 12px;
+            background: #E5E7EB;
+            border-radius: 6px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            transition: width 0.35s ease;
+            background: linear-gradient(90deg, #059669, #10B981);
+            border-radius: 6px;
+        }
+
+        .action-row { display:flex; gap:12px; justify-content:center; margin-top:8px; flex-wrap:wrap; }
+
+        .cta-button {
+            background: #1E3A8A;
+            color: #fff;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .cta-button.secondary {
+            background: #DC2626;
+        }
+
+        /* ---- Checklist ---- */
+        .section { margin-bottom: 18px; }
+        .section-title {
+            background: linear-gradient(135deg,#1E3A8A,#3B82F6);
+            color: #fff;
+            padding: 10px 12px;
+            border-radius: 10px;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .checklist { list-style: none; padding: 0; margin: 0; }
+        .checklist-item {
+            display:flex;
+            gap:12px;
+            align-items:flex-start;
+            padding: 12px;
+            border-radius: 10px;
+            background: #fff;
+            border: 1px solid #E5E7EB;
+            margin-bottom: 10px;
+        }
+        .checklist-item.completed { background: linear-gradient(135deg,#ECFDF5,#F0FDF4); border-color:#059669; }
+        .custom-checkbox {
+            width:22px;height:22px;border:2px solid #1E3A8A;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;
+            user-select:none;
+        }
+        .custom-checkbox.checked { background:#059669;border-color:#059669; }
+        .custom-checkbox.checked::after { content:'✓'; color:#fff; font-weight:700; font-size:14px; }
+        .checkbox-label { cursor:pointer; color:#1E3A8A; font-size:1rem; flex:1; }
+
+        /* ---- Results ---- */
+        .results-section {
+            margin-top: 18px;
+            padding: 18px;
+            background: #F9FAFB;
+            border-radius: 12px;
+            border: 2px solid #1E3A8A;
+            display: none;
+        }
+        .results-section.show { display:block; animation: fadeIn .35s ease; }
+        @keyframes fadeIn { from { opacity:0; transform: translateY(8px);} to { opacity:1; transform: translateY(0);} }
+
+        .result-title { font-size:1.4rem; font-weight:700; color:#1E3A8A; margin-bottom:8px; }
+        .result-subtitle { color:#374151; margin-bottom:12px; }
+        .result-score { font-size:1.8rem; font-weight:700; margin-bottom:12px; }
+        .result-body { color:#374151; line-height:1.55; }
+
+        .result-list { margin:10px 0 8px 18px; color:#374151; }
+        .result-list li { margin-bottom:6px; }
+
+        /* ---- CTA BONUS ---- */
+        .cta-section {
+            margin-top: 18px;
+            padding: 18px;
+            border-radius: 12px;
+            display: none;
+            color: #fff;
+            background: linear-gradient(135deg,#1E3A8A,#3B82F6);
+        }
+        .cta-section.show { display:block; animation: fadeIn .35s ease; }
+
+        .cta-features { list-style:none; padding-left:0; margin:8px 0; }
+        .cta-features li { margin-bottom:6px; padding-left:20px; position:relative; }
+        .cta-features li:before { content:'•'; position:absolute; left:0; color:#10B981; font-weight:700; }
+
+        .cta-details { background: rgba(255,255,255,0.08); padding:10px; border-radius:8px; margin-top:10px; }
+
+        /* responsive */
+        @media (max-width:720px) {
+            .container { padding:12px; }
+            .progress-section { padding:10px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Просто фото (без рамок/фона/тени) -->
+        <img class="top-image" src="https://i.postimg.cc/3wfMxBZN/temp-Image83p-PKu.avif" alt="41 пункт - без которых бизнес незаметно идет ко дну">
+
+        <div class="instructions">
+            <h3>Как пользоваться чек-листом</h3>
+            <p>🎯 Пройдите пункты и ставьте галочку, если это у вас  настроено и работает стабильно, после выставления всех нужных галочек, нажмите на кнопку посчитьать и узнать результат</p>
+        </div>
+
+        <!-- Прогресс - sticky -->
+        <div id="progress-wrapper" class="progress-wrapper">
+            <div class="progress-section" aria-hidden="false">
+                <div class="progress-text">Прогресс: <span id="progress-count">0</span>/<span id="progress-total">41</span> пункт</div>
+                <div class="progress-bar" aria-hidden="true">
+                    <div id="progress-fill" class="progress-fill" style="width:0%"></div>
+                </div>
+                <div style="color:#6B7280; font-size:0.95rem;">
+                    <span id="progress-percentage">0%</span> выполнено
+                </div>
+            </div>
+        </div>
+
+        <!-- Чек-лист -->
+        <div class="section">
+            <div class="section-title">🎯 Деньги и учёт</div>
+            <ul class="checklist">
+                <li class="checklist-item"><div class="custom-checkbox" onclick="toggleItem(this)" tabindex="0"></div><div class="checkbox-label" onclick="toggleItem(this.previousElementSibling)">Ведёте учёт доходов и расходов не только для налогов, но и чтобы понимать прибыль.</div></li>
+                <li class="checklist-item"><div class="custom-checkbox" onclick="toggleItem(this)" tabindex="0"></div><div class="checkbox-label" onclick="toggleItem(this.previousElementSibling)">Знаете, какие товары/услуги приносят больше всего денег.</div></li>
+                <li class="checklist-item"><div class="custom-checkbox" onclick="toggleItem(this)" tabindex="0"></div><div class="checkbox-label" onclick="toggleItem(this.previousElementSibling)">Смотрите денежный поток на ближайшие 30 дней (чтобы не попасть впросак).</div></li>
+                <li class="checklist-item"><div class="custom-checkbox" onclick="toggleItem(this)" tabindex="0"></div><div class="checkbox-label" onclick="toggleItem(this.previousElementSibling)">Сравниваете план продаж и фактические продажи каждую неделю.</div></li>
+                <li class="checklist-item"><div class="custom-checkbox" onclick="toggleItem(this)" tabindex="0"></div><div class="checkbox-label" onclick="toggleItem(this.previousElementSibling)">Контролируете, кому и когда должны деньги (дебиторка).</div></li>
+                <li class="checklist-item"><div class="custom-checkbox" onclick="toggleItem(this)" tabindex="0"></div><div class="checkbox-label" onclick="toggleItem(this.previousElementSibling)">Есть бюджет на год с разбивкой по месяцам.</div></li>
+                <li class="checklist-item"><div class="custom-checkbox" onclick="toggleItem(this)" tabindex="0"></div><div class="checkbox-label" onclick="toggleItem(this.previousElementSibling)">Есть резерв: деньги на 3–6 месяцев расходов.</div></li>
+                <li class="checklist-item"><div class="custom-checkbox" onclick="toggleItem(this)" tabindex="0"></div><div class="checkbox-label" onclick="toggleItem(this.previousElementSibling)">Знаете, сколько товара у вас в запасе и не держите слишком много.</div></li>
+                <li class="checklist-item"><div class="custom-checkbox" onclick="toggleItem(this)" tabindex="0"></div><div class="checkbox-label" onclick="toggleItem(this.previousElementSibling)">Все большие расходы согласуются и фиксируются.</div></li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <div class="section-title">🏭 Закупки и склад</div>
+            <ul class="checklist">
+                <li class="checklist-item"><div class="custom-checkbox" onclick="toggleItem(this)" tabindex="0"></div><div class="checkbox-label" onclick="toggleItem(this.previousElementSibling)">Планируете закупки по фактическим продажам (чтобы не перепокупать).</div></li>
+                <li class="checklist-item"><div class="custom-checkbox" onclick="toggleItem(this)" tabindex="0"></div><div class="checkbox-label" onclick="toggleItem(this.previousElementSibling)">Делаете инвентаризацию хотя бы раз в квартал (проверяете остатки).</div></li>
+                <li class="checklist-item"><div class="custom-checkbox" onclick="toggleItem(this)" tabindex="0"></div><div class="checkbox-label" onclick="toggleItem(this.previousElementSibling)">Следите за «медленно продающимися» товарами и убираете неликвиды.</div></li>
+                <li class="checklist-item"><div class="custom-checkbox" onclick="toggleItem(this)" tabindex="0"></div><div class="checkbox-label" onclick="toggleItem(this.previousElementSibling)">Есть ответственные за приёмку и хранение товара.</div></li>
+                <li class="checklist-item"><div class="custom-checkbox" onclick="toggleItem(this)" tabindex="0"></div><div class="checkbox-label" onclick="toggleItem(this.previousElementSibling)">Работаете над тем, чтобы не «замораживать» деньги в лишних остатках.</div></li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <div class="section-title">👥 Продажи и маркетинг</div>
+            <ul class="checklist">
+                <li class="checklist-item"><div class="custom-checkbox" onclick="toggleItem(this)" tabindex="0"></div><div class="checkbox-label" onclick="toggleItem(this.previousElementSibling)">Есть понятная воронка: от первого контакта до покупки.</div></li>
+                <li class="checklist-item"><div class="custom-checkbox" onclick="toggleItem(this)" tabindex="0"></div><div class="checkbox-label" onclick="toggleItem(this.previousElementSibling)">Знаете, откуда приходят клиенты и какие каналы работают лучше.</div></li>
+                <li class="checklist-item"><div class="custom-checkbox" onclick="toggleItem(this)" tabindex="0"></div><div class="checkbox-label" onclick="toggleItem(this.previousElementSibling)">Есть шаблоны или автоматические письма/сообщения для тех, кто не купил сразу.</div></li>
+                <li class="checklist-item"><div class="custom-checkbox" onclick="toggleItem(this)" tabindex="0"></div><div class="checkbox-label" onclick="toggleItem(this.previousElementSibling)">Анализируете средний чек и работаете над его увеличением.</div></li>
+                <li class="checklist-item"><div class="custom-checkbox" onclick="toggleItem(this)" tabindex="0"></div><div class="checkbox-label" onclick="toggleItem(this.previousElementSibling)">Предлагаете сопутствующие товары и доп.услуги при покупке.</div></li>
+                <li class="checklist-item"><div class="custom-checkbox" onclick="toggleItem(this)" tabindex="0"></div><div class="checkbox-label" onclick="toggleItem(this.previousElementSibling)">Есть простая программа лояльности или бонусы для постоянных клиентов.</div></li>
+                <li class="checklist-item"><div class="custom-checkbox" onclick="toggleItem(this)" tabindex="0"></div><div class="checkbox-label" onclick="toggleItem(this.previousElementSibling)">Регулярно проводите акции для быстрой реализации товара.</div></li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <div class="section-title">🏭 Операционные процессы</div>
+            <ul class="checklist">
+                <li class="checklist-item"><div class="custom-checkbox" onclick="toggleItem(this)" tabindex="0"></div><div class="checkbox-label" onclick="toggleItem(this.previousElementSibling)">Описали основные рабочие процессы (как принимать заказ, как выдавать товар и т.п.).</div></li>
+                <li class="checklist-item"><div class="custom-checkbox" onclick="toggleItem(this)" tabindex="0"></div><div class="checkbox-label" onclick="toggleItem(this.previousElementSibling)">Каждый сотрудник знает свои основные задачи и что от него ждут.</div></li>
+                <li class="checklist-item"><div class="custom-checkbox" onclick="toggleItem(this)" tabindex="0"></div><div class="checkbox-label" onclick="toggleItem(this.previousElementSibling)">Рутинные задачи (повторяющиеся) автоматизированы там, где это возможно.</div></li>
+                <li class="checklist-item"><div class="custom-checkbox" onclick="toggleItem(this)" tabindex="0"></div><div class="checkbox-label" onclick="toggleItem(this.previousElementSibling)">Есть простая система для учёта клиентов (CRM) или план её внедрения.</div></li>
+                <li class="checklist-item"><div class="custom-checkbox" onclick="toggleItem(this)" tabindex="0"></div><div class="checkbox-label" onclick="toggleItem(this.previousElementSibling)">Есть алгоритм работы с жалобами и возвратами.</div></li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <div class="section-title">🚀 Стратегия и рост</div>
+            <ul class="checklist">
+                <li class="checklist-item"><div class="custom-checkbox" onclick="toggleItem(this)" tabindex="0"></div><div class="checkbox-label" onclick="toggleItem(this.previousElementSibling)">Есть общий план развития на ближайшие 1–3 года (коротко, по направлениям).</div></li>
+                <li class="checklist-item"><div class="custom-checkbox" onclick="toggleItem(this)" tabindex="0"></div><div class="checkbox-label" onclick="toggleItem(this.previousElementSibling)">Ставите конкретные цели на квартал и следите за их выполнением.</div></li>
+                <li class="checklist-item"><div class="custom-checkbox" onclick="toggleItem(this)" tabindex="0"></div><div class="checkbox-label" onclick="toggleItem(this.previousElementSibling)">Делегирование: вы можете уехать на 2 недели без провалов в работе.</div></li>
+                <li class="checklist-item"><div class="custom-checkbox" onclick="toggleItem(this)" tabindex="0"></div><div class="checkbox-label" onclick="toggleItem(this.previousElementSibling)">У вас настроена система, которая работает без постоянного вашего присутствия.</div></li>
+                <li class="checklist-item"><div class="custom-checkbox" onclick="toggleItem(this)" tabindex="0"></div><div class="checkbox-label" onclick="toggleItem(this.previousElementSibling)">Вы периодически смотрите, что делают конкуренты (цены, акции, продукты).</div></li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <div class="section-title">📈 Люди и команда</div>
+            <ul class="checklist">
+                <li class="checklist-item"><div class="custom-checkbox" onclick="toggleItem(this)" tabindex="0"></div><div class="checkbox-label" onclick="toggleItem(this.previousElementSibling)">Есть инструкции «кто за что отвечает» (должностные инструкции, регламенты).</div></li>
+                <li class="checklist-item"><div class="custom-checkbox" onclick="toggleItem(this)" tabindex="0"></div><div class="checkbox-label" onclick="toggleItem(this.previousElementSibling)">Для ключевых сотрудников прописаны понятные цели/показатели.</div></li>
+                <li class="checklist-item"><div class="custom-checkbox" onclick="toggleItem(this)" tabindex="0"></div><div class="checkbox-label" onclick="toggleItem(this.previousElementSibling)">Выплаты и бонусы привязаны к результатам (хотя бы для продаж).</div></li>
+                <li class="checklist-item"><div class="custom-checkbox" onclick="toggleItem(this)" tabindex="0"></div><div class="checkbox-label" onclick="toggleItem(this.previousElementSibling)">Проводите регулярные планёрки и встречи с командой.</div></li>
+                <li class="checklist-item"><div class="custom-checkbox" onclick="toggleItem(this)" tabindex="0"></div><div class="checkbox-label" onclick="toggleItem(this.previousElementSibling)">Есть план обучения и адаптации новых сотрудников.</div></li>
+                <li class="checklist-item"><div class="custom-checkbox" onclick="toggleItem(this)" tabindex="0"></div><div class="checkbox-label" onclick="toggleItem(this.previousElementSibling)">Назначен ответственный, который заменит вас в операции (заместитель).</div></li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <div class="section-title">🛡️ Риски и подушка безопасности</div>
+            <ul class="checklist">
+                <li class="checklist-item"><div class="custom-checkbox" onclick="toggleItem(this)" tabindex="0"></div><div class="checkbox-label" onclick="toggleItem(this.previousElementSibling)">Доходы приходят из нескольких источников/каналов (не всё зависит от одного клиента).</div></li>
+                <li class="checklist-item"><div class="custom-checkbox" onclick="toggleItem(this)" tabindex="0"></div><div class="checkbox-label" onclick="toggleItem(this.previousElementSibling)">Есть простой план действий на случай проблем (контакты, ответственные, шаги).</div></li>
+                <li class="checklist-item"><div class="custom-checkbox" onclick="toggleItem(this)" tabindex="0"></div><div class="checkbox-label" onclick="toggleItem(this.previousElementSibling)">Есть финансовая подушка на 3 месяца расходов.</div></li>
+                <li class="checklist-item"><div class="custom-checkbox" onclick="toggleItem(this)" tabindex="0"></div><div class="checkbox-label" onclick="toggleItem(this.previousElementSibling)">Есть ли у вас контрольные точки и резервные копии?</div></li>
+            </ul>
+        </div>
+        <div class="action-row" style="margin-top:8px;">
+          <button id="calculate-btn" class="cta-button">Посчитьать и узнать результат</button>
+        </div>
+
+        <!-- Результаты (показываются только по кнопке) -->
+        <div id="results" class="results-section" aria-live="polite">
+            <div class="result-title">СИСТЕМА ОЦЕНКИ</div>
+            <div class="result-subtitle" id="result-caption">Этот показатель показывает, насколько системно организован ваш бизнес.</div>
+
+            <!-- Дублируем прогресс в блоке результата, как просили -->
+            <div style="margin-bottom:10px; color:#6B7280;">Прогресс при выдаче результата: <strong><span id="result-progress-count">0</span>/<span id="result-progress-total">41</span></strong> — <span id="result-progress-percent">0%</span></div>
+
+            <div class="result-score" id="result-score">0/41</div>
+            <div class="result-body" id="result-body">
+                Нажмите «Посчитьать и узнать результат», чтобы увидеть оценку.
+            </div>
+        </div>
+
+        <!-- BONUS -->
+        <div id="cta-section" class="cta-section" role="region" aria-live="polite">
+            <div style="font-weight:700; font-size:1.1rem; margin-bottom:6px;">🎁 БОНУС — персональный аудит</div>
+            <div>Вы прошли чек-лист — отличное решение. Если вы нашли хотя бы одну проблему в списке, это уже сигнал: в бизнесе есть утечки, которые съедают прибыль.</div>
+            <ul class="cta-features">
+                <li>разберу именно ваш бизнес и покажу реальные утечки прибыли</li>
+                <li>дам план первых шагов — что сделать уже завтра</li>
+                <li>расчитаю потенциал прироста прибыли</li>
+                <li>составлю пошаговый план на 3–6 месяцев</li>
+                <li>отвечу на все ваши вопросы</li>
+            </ul>
+            <div class="cta-details">
+                <div><strong>⏱️ Формат:</strong> 60 минут | личный звонок</div>
+                <div><strong>💰 Стоимость:</strong> 0 ₽ (бонус подписчикам)</div>
+                <div><strong>🔥 Пример результата:</strong> ООО «М-ресторатор» — от нулевой прибыли и оттока клиентов до +200% трафика и +280% прибыли после внедрения изменений.</div>
+            </div>
+            <div style="margin-top:20px;">
+                <a class="cta-button secondary" href="https://t.me/elenabzns_bot?start=dl-1755114521448" target="_blank" rel="noopener">🌠 Забронировать разбор</a>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // ---- INIT ----
+        const totalItems = document.querySelectorAll('.checklist-item').length;
+        document.getElementById('progress-total').textContent = totalItems;
+        document.getElementById('result-progress-total').textContent = totalItems;
+
+        // sticky visual effect
+        const progressWrapper = document.getElementById('progress-wrapper');
+        const topImage = document.querySelector('.top-image');
+        const stickyThreshold = 10; // небольшая задержка
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > stickyThreshold) {
+                progressWrapper.classList.add('stuck');
+            } else {
+                progressWrapper.classList.remove('stuck');
+            }
+        });
+
+        // toggle item
+        function toggleItem(el) {
+            const cb = el.classList && el.classList.contains('custom-checkbox') ? el : null;
+            if (!cb) return;
+            const item = cb.closest('.checklist-item');
+            const checked = cb.classList.contains('checked');
+            if (checked) {
+                cb.classList.remove('checked');
+                item.classList.remove('completed');
+            } else {
+                cb.classList.add('checked');
+                item.classList.add('completed');
+            }
+            updateProgress();
+        }
+
+        // keyboard support for checkboxes
+        document.querySelectorAll('.custom-checkbox').forEach(cb => {
+            cb.addEventListener('keydown', e => {
+                if (e.key === ' ' || e.key === 'Enter') {
+                    e.preventDefault();
+                    toggleItem(cb);
+                }
+            });
+        });
+
+        function updateProgress() {
+            const checked = document.querySelectorAll('.custom-checkbox.checked').length;
+            const percent = Math.round((checked / totalItems) * 100);
+            document.getElementById('progress-count').textContent = checked;
+            document.getElementById('progress-percentage').textContent = percent + '%';
+            document.getElementById('progress-fill').style.width = percent + '%';
+
+            // also update inside results (если показан)
+            document.getElementById('result-progress-count').textContent = checked;
+            document.getElementById('result-progress-percent').textContent = percent + '%';
+        }
+
+        // ---- Compute & Show Results ----
+        let bonusTimer = null;
+        const calculateBtn = document.getElementById('calculate-btn');
+        const resultsBlock = document.getElementById('results');
+        const ctaBlock = document.getElementById('cta-section');
+
+        calculateBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            computeAndShowResults();
+        });
+
+        function computeAndShowResults() {
+            const checked = document.querySelectorAll('.custom-checkbox.checked').length;
+            const scoreEl = document.getElementById('result-score');
+            const bodyEl = document.getElementById('result-body');
+            const captionEl = document.getElementById('result-caption');
+
+            // счёт
+            scoreEl.textContent = checked + '/' + totalItems;
+
+            // дублируем прогресс внутрь результата
+            document.getElementById('result-progress-count').textContent = checked;
+            const percent = Math.round((checked / totalItems) * 100);
+            document.getElementById('result-progress-percent').textContent = percent + '%';
+
+            // показываем подробный текст в зависимости от диапазона
+            let html = '';
+            if (checked >= 33) {
+                // 🎯 "Системный владелец"
+                html += `<div style="font-weight:700; margin-bottom:6px;">🎯 "Системный владелец"</div>`;
+                html += `<div>Впечатляющий результат! Ваш бизнес работает как часы:</div>`;
+                html += `<ul class="result-list">
+                            <li>✅ Железный финансовый контроль</li>
+                            <li>✅ Отлаженные процессы без сбоев</li>
+                            <li>✅ Команда работает по KPI автономно</li>
+                            <li>✅ Вы можете спокойно уехать в отпуск</li>
+                         </ul>`;
+                html += `<div style="margin-top:8px;">Ваша следующая ступень — масштабирование на новые рынки.</div>`;
+                html += `<div style="margin-top:8px; font-style:italic;">За 25 лет практики я видела только 8% владельцев с таким уровнем системности.</div>`;
+            } else if (checked >= 25) {
+                // 🔥 "Финишная прямая к системности"
+                html += `<div style="font-weight:700; margin-bottom:6px;">🔥 "Финишная прямая к системности"</div>`;
+                html += `<div>У вас крепкий фундамент, но 2-3 критических пробела крадут 40-60% прибыли.</div>`;
+                html += `<div style="margin-top:8px; font-weight:700;">🎯 Ваши сильные стороны:</div>`;
+                html += `<ul class="result-list">
+                            <li>Понимаете важность систем</li>
+                            <li>Базовый финконтроль налажен</li>
+                            <li>Команда частично управляема</li>
+                         </ul>`;
+                html += `<div style="margin-top:8px; font-weight:700;">⚠️ Критические точки роста:</div>`;
+                html += `<ul class="result-list">
+                            <li>Ключевые процессы завязаны на вас</li>
+                            <li>Финансовая аналитика требует углубления</li>
+                            <li>Делегирование без четких регламентов</li>
+                         </ul>`;
+            } else if (checked >= 17) {
+                // "Бизнес требует системной работы"
+                html += `<div style="font-weight:700; margin-bottom:6px;">"Бизнес требует системной работы"</div>`;
+                html += `<div>Переходное состояние: проблемы видны, но нет четкого плана.</div>`;
+                html += `<div style="margin-top:8px; font-weight:700;">🟡 Ваша текущая реальность:</div>`;
+                html += `<ul class="result-list">
+                            <li>Бизнес работает хаотично</li>
+                            <li>Вы перегружены операционкой 60+ часов</li>
+                            <li>Команда без четких ориентиров</li>
+                            <li>Финансы под частичным контролем</li>
+                         </ul>`;
+                html += `<div style="margin-top:8px; font-weight:700;">🚨 Цена промедления (следующие 6-12 месяцев):</div>`;
+                html += `<ul class="result-list">
+                            <li>❌ Потеря 30-40% потенциальной прибыли</li>
+                            <li>❌ Выгорание владельца</li>
+                            <li>❌ Текучка кадров и падение качества</li>
+                         </ul>`;
+                html += `<div style="margin-top:8px;">Кейс из практики: Компания по изделиям из камня была в разрыве -24 млн. За 4 месяца вывела в +34 млн выручки. Системная работа даёт результат.</div>`;
+            } else if (checked >= 9) {
+                // "Бизнес держится исключительно на вас" -> критическая зона
+                html += `<div style="font-weight:700; margin-bottom:6px;">"Бизнес держится исключительно на вас"</div>`;
+                html += `<div style="font-weight:700; margin-top:6px; color:#DC2626;">КРИТИЧЕСКАЯ СИТУАЦИЯ. Без изменений через 6-12 месяцев возможны серьезные проблемы.</div>`;
+                html += `<div style="margin-top:8px; font-weight:700;">🔥 Ваши критические зоны риска:</div>`;
+                html += `<ul class="result-list">
+                            <li>❌ Финансы: работаете интуитивно, реальная прибыль неясна</li>
+                            <li>❌ Процессы: все завязано лично на вас</li>
+                            <li>❌ Команда: постоянно спрашивает "что делать?"</li>
+                            <li>❌ Рост: заблокирован отсутствием систем</li>
+                         </ul>`;
+                html += `<div style="margin-top:8px;">⏰ Что происходит прямо сейчас:</div>`;
+                html += `<ul class="result-list">
+                            <li>Работаете 60+ часов в неделю</li>
+                            <li>Отпуск = стресс для бизнеса</li>
+                            <li>Команда в растерянности без вас</li>
+                            <li>Деньги приходят и уходят непредсказуемо</li>
+                         </ul>`;
+            } else {
+                // 0-8 -> Экстренная ситуация / Бизнес на грани краха
+                html += `<div style="font-weight:700; margin-bottom:6px;">"Бизнес на грани краха"</div>`;
+                html += `<div style="font-weight:700; margin-top:6px; color:#DC2626;">ЭКСТРЕННАЯ СИТУАЦИЯ. Нужны немедленные меры.</div>`;
+                html += `<div style="margin-top:8px; font-weight:700;">🆘 Критические проблемы:</div>`;
+                html += `<ul class="result-list">
+                            <li>❌ Полный хаос в процессах и финансах</li>
+                            <li>❌ Команда работает без управления</li>
+                            <li>❌ Вы — за всех и за все</li>
+                            <li>❌ Неясно, где взять деньги завтра</li>
+                         </ul>`;
+                html += `<div style="margin-top:8px; font-weight:700;">⚡ Первоочередные задачи (следующие 30-60 дней):</div>`;
+                html += `<ul class="result-list">
+                            <li>Стабилизация денежного потока</li>
+                            <li>Создание базовых процессов выживания</li>
+                            <li>Определение точек экстренного роста</li>
+                            <li>План выхода из кризиса</li>
+                         </ul>`;
+                html += `<div style="margin-top:8px;">Из реальной практики: За 25 лет вывела из кризиса десятки компаний. Даже при разрыве -24 млн ситуация оказалась решаемой за 4 месяца.</div>`;
+            }
+
+            bodyEl.innerHTML = html;
+            // show the results block and scroll into view
+            resultsBlock.classList.add('show');
+            resultsBlock.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+            // hide previous cta if visible
+            ctaBlock.classList.remove('show');
+            if (bonusTimer) { clearTimeout(bonusTimer); bonusTimer = null; }
+
+            // show bonus after 15 секунд
+            bonusTimer = setTimeout(() => {
+                ctaBlock.classList.add('show');
+                ctaBlock.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 15000);
+        }
+
+        // initial update
+        updateProgress();
+
+    </script>
+</body>
+</html>
